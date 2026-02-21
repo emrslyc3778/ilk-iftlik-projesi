@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content%}      
+     <form method="POST" style="margin-top: 20px;"class="container mt-4">
+        {%csrf_token%}
+        {{form.errors}}
+        
+        {%for field in form%}
+        <div class="col-12 form-group mb-3" style="margin-bottom: 15px;">
+            {{field.label_tag}}
+            {{field}}
+            {{field.errors}}
+        
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" value="signup">Uye ol</button>
+       
+      </div>
+     </form>
+        
+{%endblock%}

@@ -1,0 +1,20 @@
+{% extends "base.html"%}
+{% block content%}
+ {%if user.is_authenticated%}
+ <h2> welcome {{user.username}}</h2>
+    {%else%}        
+     <form method="POST" class="container" action="">
+        {%csrf_token%}
+        <div class="mb-3" class "form group" style="margin-bottom: 15px;">
+        <label for="username" class="form-label">Kullanıcı Adı</label>
+        <input type="text" class="form-control" id="username" name="username">
+         </div>
+         <div class="mb-3" class "form group" style="margin-bottom: 15px;">
+        <label for="password" class="form-label">Parola</label>
+        <input type="password" class="form-control" id="Password" name="password">
+        </div>
+        <button type="submit" class="btn btn-primary">Giris Yap</button>
+     </form>
+        
+ {% endif %}
+{%endblock%}
