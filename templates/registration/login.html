@@ -2,9 +2,11 @@
 {% block content%}
  {%if user.is_authenticated%}
  <h2> welcome {{user.username}}</h2>
-    {%else%}        
+    {%else%}
+    <div class="container mt-5" style="max-width: 400px; border: 1px solid black; padding: 20px; border-radius: 10px; background-color: #f4fafa;">        
      <form method="POST" class="container" action="">
         {%csrf_token%}
+        <div style ="margin-top: 20px; margin-bottom: 20px;">
         <div class="mb-3" class "form group" style="margin-bottom: 15px;">
         <label for="username" class="form-label">Kullanıcı Adı</label>
         <input type="text" class="form-control" id="username" name="username">
@@ -14,7 +16,20 @@
         <input type="password" class="form-control" id="Password" name="password">
         </div>
         <button type="submit" class="btn btn-primary">Giris Yap</button>
-     </form>
+        </div>
+        <p style="margin-top: 20px;">Hesabınız yok mu? <a href="{% url 'newsite:uyeol' %}">Üye Ol</a></p>
+        </form>
+     </div>
+     {%endif%}
+     {%if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+     {% endif %}
+     {%if user.is_authenticated%}
         
  {% endif %}
 {%endblock%}

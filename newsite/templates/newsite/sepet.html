@@ -7,9 +7,9 @@
             {% for item in malzemeler %}
                <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 shadow-sm">
-                        {% if item.resim %}
-                        <img src="{{ item.resim.url }}" class="card-img-top" style="width: 100%; height: 200px; object-fit: cover;" alt="{{ item.isim }}">
-                        {% endif %}
+                        {% with item.resimler.first as resim %}
+                        <img src="{{ resim.resim.url }}" class="card-img-top" style="width: 100%; height: 200px; object-fit: cover;" alt="{{ item.isim }}">
+                        {% endwith %}
                         <div class="card-body">
                             <h5 class="card-title">{{ item.isim }}</h5>
                             <p class="card-text">Fiyat: {{ item.fiyat }} TL</p>
@@ -20,6 +20,7 @@
             {% endfor %}
             </div>
                 <h3>Toplam Fiyat: {{ toplam_fiyat }} TL</h3>
+                <a href="{% url 'newsite:odeme' %}" class="btn btn-success">Ödeme Yap</a>
             {% else %}
                 <p>Sepetiniz boş.</p>
             {% endif %}

@@ -1,17 +1,23 @@
 {% extends "base.html" %}
+{% load static %}
 {%block content%}
 <div  class="container mt-4">
     <div class="row g-4">
-{% for ekipman in malzemeler%}    
+      {% for malzeme in malzemeler%}    
      <div class="col-12 col-md-6 col-lg-4">
       <div class="card h-100 shadow-sm">
-        {%if ekipman.resim%}
-        <img src="{{ekipman.resim.url}}" class="card-img-top" style="width: 100%; height: 200px; object-fit: cover;" />
-        {% endif %}
+        {%with malzeme.resimler.first as resim %}
+          <a href="{% url 'newsite:ekipman_detay' malzeme.id %}">
+            <img src="{{resim.resim.url}}" class="card-img-top" style="width: 100%; height: 200px; object-fit: cover;" />
+          </a>           
+          <a href="{% url 'newsite:ekipman_detay' malzeme.id %}" class="btn btn-info" style="background-color: #f4fafa; color: black;">Detay için tıklayınız</a>
+          <h2 class="card-text">Fiyat: {{ malzeme.fiyat }} TL</h2>     
+          
+          {% endwith %}        
+        
       <div class="card-body">
-        <h5 class="card title" style="border: 1px solid #ccc; padding: 10px;">{{ekipman.isim}} </h5>
-        <p class="card-text">Fiyat: {{ekipman.fiyat}} TL</p>
-        <a href="{% url 'newsite:sepete_ekle' ekipman.id %}" class="btn btn-primary">Sepete Ekle</a>
+        <h5 class="card-title">{{ malzeme.isim }}</h5>
+        <a href="{% url 'newsite:sepete_ekle' malzeme.id %}" class="btn btn-primary">Sepete Ekle</a>
       </div>
      </div>    
     </div>

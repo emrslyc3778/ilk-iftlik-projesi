@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{%block content%}
+<h1> Ödeme Tamamlama Sayfası </h1>
+<h1>Sepetinizdeki tutar: {{ toplam_fiyat }} TL'dir. Devam etmek istediğinize emin misisniz</h1>
+<form method="POST" action="{% url 'newsite:odeme_tamamla' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">Ödemeyi Tamamla</button>
+</form> 
+{%endblock%}
