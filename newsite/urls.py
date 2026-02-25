@@ -14,4 +14,5 @@ urlpatterns = [
     path('odeme/', views.odeme, name='odeme'),
     path('odeme-tamamla/', views.odeme_tamamla, name='odeme_tamamla'),
     path('ekipman/<int:id>/', views.ekipman_detay, name='ekipman_detay'),
+    path('urun-ekle/', views.urunekle, name='urun_ekle'),   
 ]

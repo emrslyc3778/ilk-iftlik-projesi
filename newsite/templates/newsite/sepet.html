@@ -13,6 +13,7 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ item.isim }}</h5>
                             <p class="card-text">Fiyat: {{ item.fiyat }} TL</p>
+                            <p class="card-text">Adet: {{item.adet }}</p>
                             <a href="{% url 'newsite:sepetten_cikar' item.id %}" class="btn btn-danger">Sepetten Çıkar</a>
                         </div>
                     </div>
